@@ -1,1 +1,9 @@
+allowBuilds:
+  '@sveltejs/kit': false
+  canvas: false
+  esbuild: false
+  svelte-preprocess: false
+autoInstallPeers: true
+engineStrict: true
 minimumReleaseAge: 2880
+strictPeerDependencies: false
