@@ -1,6 +1,10 @@
 html,
 body {
-  background-image: radial-gradient(circle, hsl(var(--foreground) / 0.025) 0%, hsl(var(--background)) 40%);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 2.5%, transparent) 0%,
+    var(--background) 40%
+  );
   background-attachment: fixed;
   margin: 0;
 }

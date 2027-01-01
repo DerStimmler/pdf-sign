@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { cn, type WithElementRef } from "#lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
-	import { cn, type WithElementRef } from "#lib/utils.ts";
 
 	let {
 		ref = $bindable(null),
@@ -13,10 +13,7 @@
 <div
 	bind:this={ref}
 	data-slot="dialog-header"
-	class={cn(
-		"flex flex-col space-y-1.5 text-center sm:text-left",
-		className
-	)}
+	class={cn("gap-2 flex flex-col", className)}
 	{...restProps}
 >
 	{@render children?.()}

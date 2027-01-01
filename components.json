@@ -1,13 +1,13 @@
 {
   "$schema": "https://shadcn-svelte.com/schema.json",
-  "style": "new-york",
+  "style": "vega",
   "tailwind": {
     "css": "src/app.css",
     "baseColor": "zinc"
   },
   "aliases": {
     "components": "#lib/components",
-    "utils": "#lib/utils.ts",
+    "utils": "#lib/utils",
     "ui": "#lib/components/ui",
     "lib": "#lib",
     "hooks": "#lib/hooks"

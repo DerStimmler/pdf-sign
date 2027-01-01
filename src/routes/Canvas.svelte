@@ -285,7 +285,7 @@
   <div class="md:sticky h-max top-32 grid gap-8">
     <Card.Root>
       <Card.Header>
-        <Card.Title>Configuration</Card.Title>
+        <Card.Title role="heading" aria-level={3}>Configuration</Card.Title>
       </Card.Header>
       <Card.Content>
         <Settings
@@ -300,7 +300,7 @@
     </Card.Root>
     <Card.Root>
       <Card.Header>
-        <Card.Title>Instructions</Card.Title>
+        <Card.Title role="heading" aria-level={3}>Instructions</Card.Title>
       </Card.Header>
       <Card.Content>
         <ol class="list-decimal list-inside">
@@ -317,7 +317,7 @@
   <div class="grid">
     <Card.Root>
       <Card.Header>
-        <Card.Title>Preview</Card.Title>
+        <Card.Title role="heading" aria-level={3}>Preview</Card.Title>
       </Card.Header>
       <Card.Content>
         {#if !pdfFile}

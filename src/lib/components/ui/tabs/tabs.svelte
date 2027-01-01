@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Tabs as TabsPrimitive } from "bits-ui";
+	import { cn } from "#lib/utils.js";
 
 	let {
 		ref = $bindable(null),
@@ -13,6 +14,6 @@
 	bind:ref
 	bind:value
 	data-slot="tabs"
-	class={className}
+	class={cn("gap-2 group/tabs flex data-horizontal:flex-col", className)}
 	{...restProps}
 />
