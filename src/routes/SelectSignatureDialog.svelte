@@ -1,9 +1,9 @@
 <script lang="ts">
-  import * as Dialog from '$lib/components/ui/dialog';
-  import * as Drawer from '$lib/components/ui/drawer';
-  import * as Tabs from '$lib/components/ui/tabs/index.js';
-  import { Button, buttonVariants } from '$lib/components/ui/button';
-  import { Input } from '$lib/components/ui/input';
+  import * as Dialog from '#lib/components/ui/dialog/index.ts';
+  import * as Drawer from '#lib/components/ui/drawer/index.ts';
+  import * as Tabs from '#lib/components/ui/tabs/index.ts';
+  import { Button, buttonVariants } from '#lib/components/ui/button/index.ts';
+  import { Input } from '#lib/components/ui/input/index.ts';
   import SignatureDraw from './SignatureDraw.svelte';
 
   type SignatureDialogProps = {

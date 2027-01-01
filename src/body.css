@@ -1,10 +1,10 @@
-* {
-  box-sizing: border-box;
-}
-
 html,
 body {
-  @apply bg-[radial-gradient(circle,hsl(var(--foreground)/0.025)_0%,hsl(var(--background))_40%)];
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 2.5%, transparent) 0%,
+    var(--background) 40%
+  );
   background-attachment: fixed;
   margin: 0;
 }
@@ -26,7 +26,8 @@ body {
     content: '';
     inset: 0;
     z-index: -1;
-    background-image: radial-gradient(
+    background-image:
+      radial-gradient(
         circle at center,
         rgba(255, 255, 255, var(--dot-transparency)) 0px,
         rgba(255, 255, 255, var(--dot-transparency)) var(--dot-width),
@@ -37,4 +38,10 @@ body {
     background-size: var(--grid-size) var(--grid-size);
     background-attachment: fixed;
   }
+}
+
+/* The page can be wider than a phone screen. Contain it while the drawer is open,
+   otherwise the fixed drawer is positioned against the wider layout viewport. */
+body:has([data-slot='drawer-content']) main {
+  overflow-x: hidden;
 }

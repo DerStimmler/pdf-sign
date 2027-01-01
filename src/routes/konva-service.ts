@@ -1,12 +1,11 @@
 import Konva from 'konva';
-import * as pdfjs from 'pdfjs-dist';
+import { loadPdf } from './pdfjs.ts';
 import { PDFDocument } from 'pdf-lib';
-import type { FilterSettings } from './filter-settings';
-import Transformer = Konva.Transformer;
+import type { FilterSettings } from './filter-settings.ts';
 
 export async function generatePdfImages(file: File): Promise<{ image: Konva.Image; pageIndex: number }[]> {
   const url = URL.createObjectURL(file);
-  const pdf = await pdfjs.getDocument(url).promise;
+  const pdf = await loadPdf(url);
 
   const pdfPageCount = pdf.numPages;
 
@@ -21,12 +20,11 @@ export async function generatePdfImages(file: File): Promise<{ image: Konva.Imag
     const viewport = page.getViewport({ scale: 1 });
 
     const canvas = document.createElement('canvas');
-    const context = canvas.getContext('2d')!;
     canvas.height = viewport.height;
     canvas.width = viewport.width;
 
     await page.render({
-      canvasContext: context,
+      canvas,
       viewport: viewport
     }).promise;
 
@@ -93,7 +91,7 @@ export async function generateSignatureImage(dataUrl: string): Promise<Konva.Ima
   });
 }
 
-export async function renderSignatureImage(image: Konva.Image, layer: Konva.Layer, transformer: Transformer) {
+export async function renderSignatureImage(image: Konva.Image, layer: Konva.Layer, transformer: Konva.Transformer) {
   layer.clear();
   layer.removeChildren();
 
@@ -111,7 +109,7 @@ export async function savePdfWithoutFilters(
   signatureImage: Konva.Image,
   layer: Konva.Layer,
   stage: Konva.Stage
-): Promise<Uint8Array> {
+): Promise<Uint8Array<ArrayBuffer>> {
   const pdfBytes = await pdfFile.arrayBuffer();
   const pdfDoc = await PDFDocument.load(pdfBytes);
 
@@ -203,7 +201,7 @@ export async function savePdfWithoutFilters(
   });
 
   // Serialize the PDF and trigger a download
-  return await pdfDoc.save();
+  return new Uint8Array(await pdfDoc.save());
 }
 
 function applyFiltersToImage(konvaImage: Konva.Image, filterSettings: FilterSettings) {
@@ -248,7 +246,7 @@ export async function savePdfWithFilters(
   signatureImageWithFilter: Konva.Image,
   layer: Konva.Layer,
   stage: Konva.Stage
-): Promise<Uint8Array> {
+): Promise<Uint8Array<ArrayBuffer>> {
   const pdfDoc = await PDFDocument.create(); // Create a new PDF document
 
   const {
@@ -361,5 +359,5 @@ export async function savePdfWithFilters(
   }
 
   // Serialize the PDF and trigger a download
-  return await pdfDoc.save();
+  return new Uint8Array(await pdfDoc.save());
 }

@@ -1,16 +1,17 @@
 import js from '@eslint/js';
-import ts from 'typescript-eslint';
-import svelte from 'eslint-plugin-svelte';
+import { defineConfig, globalIgnores } from 'eslint/config';
 import prettier from 'eslint-config-prettier';
+import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
+import ts from 'typescript-eslint';
 
-/** @type {import('eslint').Linter.Config[]} */
-export default [
+export default defineConfig(
+  globalIgnores(['build/', '.svelte-kit/', 'dist/', 'src/lib/components/ui/**']),
   js.configs.recommended,
-  ...ts.configs.recommended,
-  ...svelte.configs['flat/recommended'],
+  ts.configs.recommended,
+  svelte.configs.recommended,
   prettier,
-  ...svelte.configs['flat/prettier'],
+  svelte.configs.prettier,
   {
     languageOptions: {
       globals: {
@@ -20,14 +21,11 @@ export default [
     }
   },
   {
-    files: ['**/*.svelte'],
+    files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
     languageOptions: {
       parserOptions: {
         parser: ts.parser
       }
     }
-  },
-  {
-    ignores: ['build/', '.svelte-kit/', 'dist/', 'src/lib/components/ui/**']
   }
-];
+);
