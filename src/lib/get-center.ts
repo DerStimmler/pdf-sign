@@ -1,4 +1,4 @@
-import type { Point } from '$lib/point';
+import type { Point } from '#lib/point.ts';
 
 export function getCenter(p1: Point, p2: Point): Point {
   return {

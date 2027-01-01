@@ -1,14 +1,17 @@
 {
   "$schema": "https://shadcn-svelte.com/schema.json",
-  "style": "default",
+  "style": "new-york",
   "tailwind": {
-    "config": "tailwind.config.js",
-    "css": "src\\app.css",
+    "css": "src/app.css",
     "baseColor": "zinc"
   },
   "aliases": {
-    "components": "$lib/components",
-    "utils": "$lib/utils"
+    "components": "#lib/components",
+    "utils": "#lib/utils.ts",
+    "ui": "#lib/components/ui",
+    "lib": "#lib",
+    "hooks": "#lib/hooks"
   },
-  "typescript": true
+  "typescript": true,
+  "registry": "https://shadcn-svelte.com/registry"
 }

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { FilterSettings } from './filter-settings';
-  import { Checkbox } from '$lib/components/ui/checkbox';
-  import { Label } from '$lib/components/ui/label';
-  import { Input } from '$lib/components/ui/input';
+  import type { FilterSettings } from './filter-settings.ts';
+  import { Checkbox } from '#lib/components/ui/checkbox/index.ts';
+  import { Label } from '#lib/components/ui/label/index.ts';
+  import { Input } from '#lib/components/ui/input/index.ts';
   import SelectSignatureDialog from './SelectSignatureDialog.svelte';
 
   type SettingsProps = {
@@ -54,8 +54,9 @@
       <Label
         for="filter"
         class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-        >Emulate scanner</Label
       >
+        Emulate scanner
+      </Label>
       <p class="text-muted-foreground text-sm">Apply filters to emulate the effect of printing and scanning</p>
     </div>
   </div>

@@ -1,16 +1,11 @@
 <script lang="ts">
-  import Spinner from '$lib/Spinner.svelte';
+  import Spinner from '#lib/Spinner.svelte';
   import Konva from 'konva';
-  import * as pdfjs from 'pdfjs-dist';
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-ignore
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  import * as pdfWorker from 'pdfjs-dist/build/pdf.worker.mjs';
-  import { onDestroy, untrack } from 'svelte';
-  import type { FilterSettings } from './filter-settings';
+  import { untrack } from 'svelte';
+  import type { FilterSettings } from './filter-settings.ts';
   import Settings from './Settings.svelte';
   import { Stage, Layer, Transformer } from 'svelte-konva';
-  import * as Card from '$lib/components/ui/card';
+  import * as Card from '#lib/components/ui/card/index.ts';
   import {
     applyFiltersToPdfImages,
     applyFiltersToSignatureImage,
@@ -20,27 +15,27 @@
     renderSignatureImage,
     savePdfWithFilters,
     savePdfWithoutFilters
-  } from './konva-service';
-  import { downloadBlob } from '$lib';
-  import { Button } from '$lib/components/ui/button';
-  import { getDistance } from '$lib/get-distance';
-  import { getAngle } from '$lib/get-angle';
-  import { getCenter } from '$lib/get-center';
-  pdfjs.GlobalWorkerOptions.workerSrc = import.meta.url + 'pdfjs-dist/build/pdf.worker.mjs';
+  } from './konva-service.ts';
+  import { downloadBlob } from '#lib';
+  import { Button } from '#lib/components/ui/button/index.ts';
+  import { getDistance } from '#lib/get-distance.ts';
+  import { getAngle } from '#lib/get-angle.ts';
+  import { getCenter } from '#lib/get-center.ts';
 
   let isRendering = $state(false);
 
-  let stage: Konva.Stage | null | undefined = $state(undefined);
+  let stageComponent: ReturnType<typeof Stage> | undefined = $state();
+  let stage = $derived(stageComponent?.node);
   let stageConfig: Konva.ContainerConfig = $state({
     width: 0,
     height: 0
   });
 
-  let pdfLayer: Konva.Layer | undefined = $state(undefined);
-  let pdfLayerConfig: Konva.LayerConfig = $state({ listening: false });
+  let pdfLayerComponent: ReturnType<typeof Layer> | undefined = $state();
+  let pdfLayer = $derived(pdfLayerComponent?.node);
 
-  let signatureLayer: Konva.Layer | undefined = $state(undefined);
-  let signatureLayerConfig: Konva.LayerConfig = $state({});
+  let signatureLayerComponent: ReturnType<typeof Layer> | undefined = $state();
+  let signatureLayer = $derived(signatureLayerComponent?.node);
 
   let pdfFile: File | null = $state(null);
   let pdfImages: { image: Konva.Image; pageIndex: number }[] = $state([]);
@@ -50,8 +45,9 @@
   let signatureImageDataUrl: string | null = $state(null);
   let signatureImageWithFilter: Konva.Image | null = $state(null);
 
-  let signatureTransformer: Konva.Transformer | undefined = $state(undefined);
-  let signatureTransformerConfig: Konva.TransformerConfig = $state({
+  let signatureTransformerComponent: ReturnType<typeof Transformer> | undefined = $state();
+  let signatureTransformer = $derived(signatureTransformerComponent?.node);
+  const signatureTransformerConfig: Konva.TransformerConfig = {
     enabledAnchors: [
       'top-left',
       'top-right',
@@ -65,7 +61,7 @@
     keepRatio: false,
     borderDash: [3, 3],
     rotationSnaps: [0, 45, 90, 135, 180, 225, 270, 315]
-  });
+  };
 
   let filterSettings: FilterSettings = $state({
     applyFilter: false,
@@ -283,10 +279,6 @@
       downloadBlob([pdfBytes], 'application/pdf', pdfFile.name.replace('.pdf', '-signed.pdf'));
     }
   }
-
-  onDestroy(() => {
-    stage?.destroy();
-  });
 </script>
 
 <div class="grid md:grid-cols-2 gap-8 place-self-center">
@@ -311,7 +303,7 @@
         <Card.Title>Instructions</Card.Title>
       </Card.Header>
       <Card.Content>
-        <ol class="list-decimal list-inside text-opacity-70">
+        <ol class="list-decimal list-inside">
           <li>Select your PDF</li>
           <li>Select your signature</li>
           <li>Position your signature as you like</li>
@@ -340,11 +332,11 @@
           </div>
         {/if}
 
-        <div class:invisible={isRendering || !pdfFile}>
-          <Stage bind:handle={stage} bind:config={stageConfig}>
-            <Layer bind:handle={pdfLayer} bind:config={pdfLayerConfig}></Layer>
-            <Layer bind:handle={signatureLayer} bind:config={signatureLayerConfig}>
-              <Transformer bind:handle={signatureTransformer} bind:config={signatureTransformerConfig}></Transformer>
+        <div class={{ invisible: isRendering || !pdfFile }}>
+          <Stage bind:this={stageComponent} {...stageConfig}>
+            <Layer bind:this={pdfLayerComponent} listening={false}></Layer>
+            <Layer bind:this={signatureLayerComponent}>
+              <Transformer bind:this={signatureTransformerComponent} {...signatureTransformerConfig}></Transformer>
             </Layer>
           </Stage>
         </div>
