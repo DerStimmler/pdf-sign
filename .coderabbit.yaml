@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+
+reviews:
+  # Only critical and major findings inline, the rest is collapsed in the review summary.
+  profile: quiet
+  # CodeRabbit comments only. It never approves or requests changes.
+  auto_approvals:
+    enabled: false
+  high_level_summary: false
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  suggested_labels: false
+  suggested_reviewers: false
+  related_prs: false
+  in_progress_fortune: false
+  poem: false
+
+  auto_review:
+    # Applies once the repository has 10 stars. Below that, request reviews with `@coderabbitai review`.
+    enabled: true
+    drafts: false
+    # Reviews are rate limited, so later pushes are reviewed on request only.
+    auto_incremental_review: false
+    ignore_usernames:
+      - 'renovate[bot]'
+
+  # Lock files, images and build output are already skipped by default.
+  path_filters:
+    # Vendored shadcn-svelte code. `ui/mode-toggle` is handwritten and stays in review.
+    - '!src/lib/components/ui/{button,card,checkbox,dialog,drawer,input,label,tabs}/**'
+    - '!src/lib/utils.ts'
+    - '!.idea/**'
+
+  path_instructions:
+    - path: 'src/**'
+      instructions: |
+        This is a client-only Svelte 5 app (runes, no SSR) deployed as a static site.
+        PDFs and signatures must never leave the browser: flag any upload, telemetry or
+        third-party request or asset. Static asset URLs must respect the base path
+        (`asset()` from `$app/paths` or a Vite `?url` import).
+        Leave style and formatting to ESLint and Prettier.
+    - path: 'src/routes/konva-service.ts'
+      instructions: |
+        Check the mapping from Konva stage coordinates (top-left origin, all pages stacked)
+        to PDF page coordinates (bottom-left origin), including scaled and rotated
+        signatures and pages of different sizes.
+    - path: '.github/workflows/**'
+      instructions: |
+        `build.yml` deploys `main` to GitHub Pages under `BASE_PATH`. Flag broader
+        permissions and untrusted input in `run` steps.
+    - path: '{package.json,pnpm-workspace.yaml,.npmrc}'
+      instructions: |
+        Flag changes that weaken the supply chain settings: the pinned `packageManager`,
+        `minimumReleaseAge` or disabled `allowBuilds` entries.
+
+  pre_merge_checks:
+    docstrings:
+      mode: 'off'
+
+  finishing_touches:
+    docstrings:
+      enabled: false
+
+  tools:
+    # CI already runs ESLint through `pnpm lint`.
+    eslint:
+      enabled: false
+
+chat:
+  art: false
